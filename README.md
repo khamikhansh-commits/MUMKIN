@@ -1,6 +1,6 @@
 [README.md](https://github.com/user-attachments/files/36339127/README.md)
 # MÜMKIN
-YouthEra prototype for grades 9–11 in Oral, Kazakhstan. Static HTML/CSS/JS, no dependencies.
+YouthEra prototype for grades 9–12 in Oral, Kazakhstan. Static HTML/CSS/JS, no dependencies.
 
 ## Run
 Open index.html or deploy this folder to Netlify Drop / GitHub Pages. Guest matching works immediately.
