@@ -1,19 +1,35 @@
-[README.md](https://github.com/user-attachments/files/36339127/README.md)
-# MÜMKIN
-YouthEra prototype for grades 9–12 in Oral, Kazakhstan. Static HTML/CSS/JS, no dependencies.
+# MÜMKIN — YouthEra 2026
 
-## Run
-Open index.html or deploy this folder to Netlify Drop / GitHub Pages. Guest matching works immediately.
+Платформа профессиональных проб для школьников 9–12 классов Уральска (ЗКО).
 
-## Cloud accounts
-1. Create a Supabase project. In SQL Editor run setup.sql once.
-2. Authentication > Providers > Email: enable email signups, disable Confirm email for this prototype. The UI uses a synthetic email alias for username login; password recovery is not available. If the provider rejects .invalid aliases, use a domain you control in index.html instead. Do not use real third-party email addresses.
-3. Put Project URL and public anon (legacy JWT) key in config.js. Never use service_role or secret keys.
-4. Deploy again. Register, save profile, log in on another device, verify saved results. Test with two accounts and confirm RLS isolation. No live backend was provisioned by the author.
-5. Optional: set testPhone to a consenting local adult mentor's WhatsApp number, digits only, country code included. All messages then explicitly marked TEST. Public organization numbers in the cards are sourced but WhatsApp availability and participation are unconfirmed. Do not present proposed activities as agreed events.
+## Проблема и аудитория
+Школьникам трудно найти доступные профессиональные пробы и понять, как обратиться к местным организациям. Цель — сделать возможности видимыми и доступными, не ограничивая свободу выбора города.
 
-## Metric
-Count of contact buttons clicked (not sent messages). SQL: select count(*) from public.contact_events; Baseline and target must be measured by the team; clicks can be repeated and are not proof of delivery. For the jury, observe actual sent requests in consented tests and report separately. Anonymous logging is susceptible to spam; not production analytics.
+## Решение и сценарий
+Пользователь выбирает интересы, формат и доступное время, получает ранжированные рекомендации, проходит учебную симуляцию и открывает персонализированное сообщение организации в WhatsApp. Регистрация необязательна для подбора. Предложения профессиональных проб требуют согласования; участие организаций не подтверждено.
 
-## Privacy
-No phone, surname, address or IIN requested. Nickname optional. Passwords handled by Supabase Auth. Do not include minors' personal information in messages. Meet only with appropriate adult supervision. Prototype has no password recovery, account deletion UI or production abuse controls.
+## Исследование
+Опрос: 8 ответов; 6 из 8 (75%) заинтересованы в пробном задании, 4 из 8 (50%) не знают местных организаций для проб, 5 из 8 (62,5%) не планируют оставаться, 2 из 8 (25%) не определились. Выборка мала и не репрезентативна. Три переданных интервью: школьник, студент, предприниматель. Выводы: нужны четкие условия задач, подтверждение готовности организаций и короткий структурированный отклик. См. interviews.pdf.
+
+## Гипотезы
+- Школьникам интересны микро-задачи: предварительно поддержано опросом (6/8).
+- Бизнесу удобен короткий структурированный отклик: поддержано одним интервью, требуется пилот.
+- Подбор облегчает контакт: получена положительная обратная связь, размер тестовой выборки не уточнен.
+
+## Собственная логика
+Ранжирование по интересам (60%), формату (25%) и времени (15%). Каталог, фильтры, учебные симуляции и паспорт навыков. RU/KZ, Lite Mode, мобильный интерфейс.
+
+## Запуск
+Открыть index.html или разместить статические файлы на GitHub Pages / Netlify. Для облачных аккаунтов создать Supabase, выполнить setup.sql, настроить Email Auth и указать URL и публичный anon key в config.js. Не публиковать secret/service_role key. Проверить вход с другого устройства и изоляцию профилей. В прототипе используются синтетические email-алиасы, восстановления пароля нет. Статус подключения опубликованной версии не подтвержден.
+
+## Метрика
+Доля тестировщиков, фактически отправивших запрос организации: число отправивших / число начавших сценарий × 100%. Исходное значение не измерено; предлагаемая цель ≥60%. По переданной обратной связи отправка успешна, но число участников и независимое подтверждение отсутствуют. События открытия WhatsApp не равны отправкам. См. testing.pdf.
+
+## Аналоги и внедрение
+HeadHunter ориентирован на вакансии; профориентационные тесты помогают определить интересы. MÜMKIN объединяет подбор, учебную пробу и контакт с местной организацией. План: согласовать пилот с местным бизнесом или молодежным центром, проверить задания и безопасность, провести повторные тесты. Потенциальные партнеры не подтверждены. Стоимость пилота не измерена; статический хостинг и бесплатный тариф Supabase предполагают нулевые прямые расходы на инфраструктуру в пределах лимитов, без учета труда.
+
+## Безопасность и ограничения
+Не запрашивать ИИН, фамилию, адрес или телефон в форме. Контакты только с согласия, встречи с надлежащим сопровождением взрослых. Аналитика добровольная; не публиковать данные несовершеннолетних. Доступность WhatsApp и согласие организаций необходимо проверить. Избранное и симуляции могут не синхронизироваться между устройствами. Проверка слабого Android и медленной сети не подтверждена.
+
+## Использование ИИ
+ChatGPT использован для генерации и доработки кода, интерфейса и документации. Команда отвечает за проверку и демонстрацию продукта.
